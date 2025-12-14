@@ -1,6 +1,9 @@
 import { useForm } from "react-hook-form";
+import { useState } from "react";
 import "./Form.css";
 import ErrorIcon from "../assets/images/error.svg";
+import BgIcon from "../assets/images/bground.svg";
+import Success from "./Success";
 
 type FormData = {
   name: string;
@@ -10,6 +13,8 @@ type FormData = {
 };
 
 const Form = () => {
+  const [isSuccess, setIsSuccess] = useState(false);
+
   const {
     register,
     handleSubmit,
@@ -18,12 +23,24 @@ const Form = () => {
 
   const onSubmit = (data: FormData) => {
     console.log(data);
+    setIsSuccess(true); 
   };
 
+  if (isSuccess) {
+    return <Success />; 
+  }
+
   return (
-    <div className="main">
+    <div className="main"
+    style={{
+        backgroundImage: `url(${BgIcon})`,
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "cover",    
+        backgroundPosition: "center",
+    }}
+    >
       <div className="container">
-        {/* LEFT SIDE */}
+        {/* L */}
         <div className="left">
           <div className="lup">Learn to code by watching others</div>
           <div className="ldown">
@@ -33,7 +50,7 @@ const Form = () => {
           </div>
         </div>
 
-        {/* RIGHT SIDE */}
+        {/* R */}
         <div className="right">
           <div className="rup">
             Try it free 7 days <span>then $20/mo. thereafter</span>
@@ -41,7 +58,7 @@ const Form = () => {
 
           <div className="rdown">
             <form className="forma" onSubmit={handleSubmit(onSubmit)}>
-              {/* FIRST NAME */}
+
                 <div style={{ position: "relative", width: "100%" }}>
                     <input
                         type="text"
@@ -49,10 +66,6 @@ const Form = () => {
                         className={errors.name ? "input-error" : ""}
                         {...register("name", {
                         required: "First name cannot be empty",
-                        minLength: {
-                            value: 2,
-                            message: "Must be at least 2 characters",
-                        },
                         })}
                     />
 
@@ -74,7 +87,6 @@ const Form = () => {
                 </div>
                 {errors.name && (<p className="error-text">{errors.name.message}</p>)}
 
-              {/* LAST NAME */}
               <div style={{ position: "relative", width: "100%", marginTop: "16px" }}>
                 <input
                     type="text"
@@ -102,7 +114,6 @@ const Form = () => {
             </div>
             {errors.surname && <p className="error-text">{errors.surname.message}</p>}
 
-              {/* EMAIL */}
             <div style={{ position: "relative", width: "100%", marginTop: "16px" }}>
             <input
                 type="email"
@@ -134,7 +145,6 @@ const Form = () => {
             </div>
             {errors.email && <p className="error-text">{errors.email.message}</p>}
 
-            {/* PASSWORD */}
             <div style={{ position: "relative", width: "100%", marginTop: "16px" }}>
             <input
                 type="password"
@@ -169,7 +179,7 @@ const Form = () => {
               <button type="submit">CLAIM YOUR FREE TRIAL</button>
 
               <div className="text">
-                By clicking the button, you are agreeing to <br className="mobile-br" /> our
+                By clicking the button, you are agreeing to <br className="mobile-br" /> our{" "}
                 <span className="red">Terms and Services</span>
               </div>
             </form>

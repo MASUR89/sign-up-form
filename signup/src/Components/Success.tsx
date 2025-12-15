@@ -3,8 +3,7 @@ import RegisterImg from '../assets/images/register.png';
 
 const Success = () => {
   return (
-    <div
-      className="w-screen h-screen flex items-center justify-center"
+    <div className="w-screen h-screen flex items-center justify-center"
       style={{
         backgroundImage: `url(${BgIcon})`,
         backgroundRepeat: "no-repeat",

@@ -60,9 +60,7 @@ const Form = () => {
             <form className="forma" onSubmit={handleSubmit(onSubmit)}>
 
                 <div style={{ position: "relative", width: "100%" }}>
-                    <input
-                        type="text"
-                        placeholder="First name"
+                    <input type="text" placeholder="First name"
                         className={errors.name ? "input-error" : ""}
                         {...register("name", {
                         required: "First name cannot be empty",
@@ -70,10 +68,7 @@ const Form = () => {
                     />
 
                     {errors.name && (
-                        <img
-                        src={ErrorIcon}
-                        alt="error"
-                        style={{
+                        <img src={ErrorIcon} alt="error" style={{
                             position: "absolute",
                             right: "16px",
                             top: "50%",
@@ -88,19 +83,14 @@ const Form = () => {
                 {errors.name && (<p className="error-text">{errors.name.message}</p>)}
 
               <div style={{ position: "relative", width: "100%", marginTop: "16px" }}>
-                <input
-                    type="text"
-                    placeholder="Last name"
+                <input type="text" placeholder="Last name"
                     className={errors.surname ? "input-error" : ""}
                     {...register("surname", {
                     required: "Last name cannot be empty",
                     })}
                 />
                 {errors.surname && (
-                    <img
-                    src={ErrorIcon}
-                    alt="error"
-                    style={{
+                    <img src={ErrorIcon} alt="error" style={{
                         position: "absolute",
                         right: "16px",
                         top: "50%",
@@ -115,23 +105,18 @@ const Form = () => {
             {errors.surname && <p className="error-text">{errors.surname.message}</p>}
 
             <div style={{ position: "relative", width: "100%", marginTop: "16px" }}>
-            <input
-                type="email"
-                placeholder="Email"
+            <input type="email" placeholder="Email"
                 className={errors.email ? "input-error" : ""}
                 {...register("email", {
-                required: "Email is required",
-                pattern: {
-                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                    message: "Looks like this is not an email",
-                },
+                  required: "Email is required",
+                  pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: "Looks like this is not an email",
+                  },
                 })}
             />
             {errors.email && (
-                <img
-                src={ErrorIcon}
-                alt="error"
-                style={{
+                <img src={ErrorIcon} alt="error" style={{
                     position: "absolute",
                     right: "16px",
                     top: "50%",
@@ -146,9 +131,7 @@ const Form = () => {
             {errors.email && <p className="error-text">{errors.email.message}</p>}
 
             <div style={{ position: "relative", width: "100%", marginTop: "16px" }}>
-            <input
-                type="password"
-                placeholder="Password"
+            <input type="password" placeholder="Password"
                 className={errors.password ? "input-error" : ""}
                 {...register("password", {
                 required: "Password cannot be empty",
@@ -159,10 +142,7 @@ const Form = () => {
                 })}
             />
             {errors.password && (
-                <img
-                src={ErrorIcon}
-                alt="error"
-                style={{
+                <img src={ErrorIcon} alt="error" style={{
                     position: "absolute",
                     right: "16px",
                     top: "50%",

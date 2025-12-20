@@ -80,7 +80,7 @@ const Form = () => {
             opacity: 1,
           }}
           transition={{
-            delay: 1,
+            delay: .6,
             duration: 1.2,
             ease: "easeOut",
           }}

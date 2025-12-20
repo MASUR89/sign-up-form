@@ -4,6 +4,7 @@ import "./Form.css";
 import ErrorIcon from "../assets/images/error.svg";
 import BgIcon from "../assets/images/bground.svg";
 import Success from "./Success";
+import {motion} from 'framer-motion';
 
 type FormData = {
   name: string;
@@ -41,17 +42,49 @@ const Form = () => {
     >
       <div className="container">
         {/* L */}
-        <div className="left">
+        <motion.div  className="left"
+          initial={{
+            scale: 0,
+            rotate: 0,
+            opacity: 0,
+          }}
+          animate={{
+            scale: 1,
+            rotate: -360,
+            opacity: 1,
+          }}
+          transition={{
+            delay: 1,
+            duration: 1.2,
+            ease: "easeOut",
+          }}
+        >
           <div className="lup">Learn to code by watching others</div>
           <div className="ldown">
             See how experienced developers solve problems in real-time.
             Watching scripted tutorials is great, but understanding how
             developers think is invaluable.
           </div>
-        </div>
+        </motion.div>
 
         {/* R */}
-        <div className="right">
+        <motion.div className="right"
+          initial={{
+            scale: 0,
+            rotate: 0,
+            opacity: 0,
+          }}
+          animate={{
+            scale: 1,
+            rotate: 360,
+            opacity: 1,
+          }}
+          transition={{
+            delay: 1,
+            duration: 1.2,
+            ease: "easeOut",
+          }}
+        >
           <div className="rup">
             Try it free 7 days <span>then $20/mo. thereafter</span>
           </div>
@@ -164,7 +197,7 @@ const Form = () => {
               </div>
             </form>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

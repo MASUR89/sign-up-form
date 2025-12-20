@@ -1,5 +1,6 @@
 import BgIcon from '../assets/images/bground.svg';
 import RegisterImg from '../assets/images/register.png';
+import { motion } from "motion/react";
 
 const Success = () => {
   return (
@@ -11,7 +12,28 @@ const Success = () => {
         backgroundPosition: "center",
       }}
     >
-      <img src={RegisterImg} alt="Register" className="w-1/2 max-w-sm" />
+      <motion.img
+        src={RegisterImg}
+        alt="Register"
+        className="w-1/2 max-w-sm"
+        initial={{
+          scale: 0.3,
+          opacity: 0,
+          rotate: 0,
+        }}
+        animate={{
+          scale: 1,
+          opacity: 1,
+          rotateY: 720,
+        }}
+        transition={{
+          duration: 2,
+          ease: "easeOut",
+        }}
+        style={{
+          transformStyle: "preserve-3d",
+        }}
+      />
     </div>
   )
 }
